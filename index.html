@@ -140,7 +140,7 @@ input[type=range]{width:100%;accent-color:var(--brass)}
         <button class="btn" id="hint">Hint</button>
       </div>
       <div id="solobox" class="stage" style="width:100%">
-        <input type="text" id="ans" class="answer" placeholder="Type what you hear" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your answer">
+        <input type="text" id="ans" class="answer" placeholder="Type what you hear" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Your answer">
         <div class="row" style="justify-content:center"><button class="btn pri" id="submit">Check</button><button class="btn" id="skip">Skip</button></div>
       </div>
       <div id="partnerbox" class="stage" hidden style="width:100%">
@@ -400,6 +400,10 @@ $('submit').addEventListener('click',function(){if(!sess||this.disabled)return;v
   if(triesLeft()>0){var tl=triesLeft();$('feedback').innerHTML='<span class="no">✗ Not quite.</span> '+(tl===Infinity?(sess.mode==='read'?'Look at the code again and try again.':'Listen again and try again.'):'Try again ('+tl+' '+(tl===1?'try':'tries')+' left).');$('ans').value='';try{$('ans').focus();}catch(e){}if(sess.mode==='listen'&&S.autoplay){stopPlay();var mine=sess,r=sess.i;setTimeout(function(){if(sess===mine&&sess.i===r)autoPlay();},700);}return;}
   $('feedback').innerHTML='<span class="no">✗ It was '+esc(it)+'</span>'+curMean();btn.disabled=true;later(1500,function(){btn.disabled=false;record(false);});});
 $('ans').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('submit').click();}});
+/* Phone keyboards can leave the first letter in lower case after a word is cleared (the CSS
+   only changes how it looks, and the keyboard's own case helper can get out of step). Force the
+   stored value to capitals too, but never while the keyboard is still composing a word. */
+$('ans').addEventListener('input',function(e){if(e.isComposing)return;var s=this.value,u=s.toUpperCase();if(s!==u){var p=this.selectionStart;this.value=u;try{this.setSelectionRange(p,p);}catch(err){}}});
 $('skip').addEventListener('click',function(){if(!sess||sess.wait)return;cancelCd();noteMistake(sess.items[sess.i],'');record(false);});
 function addGuess(){if(!sess||sess.wait)return false;var g=clean($('said').value);
   var it=sess.items[sess.i];if(g===it){$('feedback').textContent='That guess is right! Tap ✓ They got it.';return false;}
