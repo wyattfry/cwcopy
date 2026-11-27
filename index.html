@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CW Copy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@600;700;800&family=Bitter:wght@700&display=swap">
@@ -60,7 +61,9 @@ input[type=range]{width:100%;accent-color:var(--brass)}
 .gone{opacity:0}
 .mean{display:block;font-size:17px;margin-top:4px;color:var(--ink)}
 .cd{display:block;font-size:22px;font-weight:700;color:var(--ink);margin-top:4px}
-.answer{max-width:420px;text-align:center;font-size:22px}
+/* Typed answers always read in capitals, whatever case they are typed in. Display only:
+   the value keeps what was typed, and the check compares it case-insensitively. */
+.answer{max-width:420px;text-align:center;font-size:22px;text-transform:uppercase}
 .res{display:grid;gap:6px}
 .rrow{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
 .rrow .c{font-family:var(--mono);font-size:13px;color:var(--muted);overflow-wrap:anywhere}
